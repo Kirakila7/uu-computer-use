@@ -1,0 +1,24 @@
+# UU Computer Use for Codex
+
+> UU AI Help You — Let Codex see and operate your remote PC through UU Remote. Independent, unofficial project by Kirakila7. Public preview only. The Windows plugin source and installable build are absent from this revision.
+
+Can I install it? No. The repository provides a local click target, a Windows launcher that stops after preflight, a Python status check, and documentation. A complete preview returns exit code 2 with installation BLOCKED. No remote PC, UU session, adapter or Codex tools are tested by that check.
+
+What worked? The maintainer reported a screen → click → readback loop on a Windows PC with Codex plugin 0.1.1, six tools loaded and eight tests passed. One UU Remote streaming session showed 60 fps, 16 ms stream latency and 0% packet loss. These are maintainer observations, without independent Windows reproduction for this preview. Agent task latency is unknown.
+
+What remains open? The graphics adapter reported UNAVAILABLE. The cause and capture path are unconfirmed. Device switching, reconnection and MCP integration for Claude Code and Antigravity are plans. No paid UU Remote features are unlocked. Use authorized devices under human supervision.
+
+中文摘要：非官方 UU 远程 Computer Use 项目。仅提供离线网页、预检入口和文档，插件源码待接入。维护者报告 Windows 原型已完成画面、点击和回读。16 ms 仅为当次串流延迟。图形适配器仍为 UNAVAILABLE。
+
+## Primary sources
+
+- [README in English and Chinese](https://github.com/Kirakila7/uu-computer-use/blob/main/README.md): Scope, Windows field report, FAQ and safety.
+- [Setup and diagnostics](https://github.com/Kirakila7/uu-computer-use/blob/main/docs/SETUP.md): Local test procedure, check fields and expected failures.
+- [Engineering plan](https://github.com/Kirakila7/uu-computer-use/blob/main/docs/ENGINEERING.md): Proposed tests and integration milestones.
+- [MIT license](https://github.com/Kirakila7/uu-computer-use/blob/main/LICENSE): Applies to repository contents.
+
+## Optional
+
+- [Offline click target](https://github.com/Kirakila7/uu-computer-use/blob/main/docs/click-target.html): Download and open locally. Clicking twice restores READY.
+- [Demo scripts](https://github.com/Kirakila7/uu-computer-use/blob/main/docs/DEMO.md): Planned shots, separate from test evidence.
+- [Launch drafts](https://github.com/Kirakila7/uu-computer-use/blob/main/docs/GTM.md): Audience hypotheses and proposed metrics only.
