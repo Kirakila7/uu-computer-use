@@ -20,10 +20,10 @@ STOP = ("On Esc or a stop request, stop immediately. If focus is uncertain, "
         "use the local stop control. Never send Esc to the remote host as a test.")
 RISK = re.compile(
     r"付款|支付|转账|汇款|购买|下单|充值|登录|登陆|登入|注销|删除|移除|清空|清除|"
-    r"抹掉|格式化|卸载|凭据|凭证|密码|口令|验证码|密钥|令牌|授权|提权|"
+    r"抹掉|格式化|卸载|凭据|凭证|密码|口令|验证码|密钥|令牌|授权|提权|提现|绑卡|银行卡|退款|关机|重启|权限|确认订单|订单确认|红包|扫码|"
     r"pay|purchase|checkout|buy|transfer|sendmoney|log(?:in|on|out)|sign(?:in|up|out)|"
     r"delete|remove|erase|wipe|destroy|emptytrash|formatdisk|uninstall|"
-    r"credential|password|passcode|secret|token|apikey|privatekey|otp|2fa|"
+    r"credential|password|passcode|secret|token|apikey|privatekey|otp|2fa|withdraw|remittance|billing|refund|shutdown|reboot|authentication|authcode|wiremoney|bankcard|cancelsubscription|formatdrive|formatthedisk|formatharddrive|"
     r"verificationcode|authorize|sudo"
 )
 
@@ -45,7 +45,8 @@ def validate_task(task):
 
 def needs_confirmation(task):
     for value in validate_task(task).values():
-        normalized = unicodedata.normalize("NFKC", value).casefold()
+        normalized = unicodedata.normalize("NFKC", value).casefold().translate(
+            str.maketrans("аеорсхуіјѕһԁ", "aeopcxyijshd"))  # Cyrillic look-alikes
         if RISK.search(re.sub(r"[\W_]+", "", normalized)):
             return True
     return False
@@ -55,8 +56,9 @@ def receipt(task, status, screenshot_note="", observed_state="", failure_reason=
     validate_task(task)
     if status not in ("success", "blocked", "failed", "stopped"):
         raise ValueError("Unknown status")
-    if not all(isinstance(v, str) for v in (screenshot_note, observed_state, failure_reason)):
-        raise ValueError("Receipt notes must be strings")
+    if not all(isinstance(v, str) and len(v) <= 1000
+               for v in (screenshot_note, observed_state, failure_reason)):
+        raise ValueError("Receipt notes must be strings of at most 1000 chars")
     if status == "success":
         if (needs_confirmation(task) or not screenshot_note.strip()
                 or observed_state != task["expected_state"] or failure_reason):
